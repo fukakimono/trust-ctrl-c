@@ -7,6 +7,10 @@ export const config: PlasmoCSConfig = {
 };
 
 window.addEventListener("keydown", async (e) => {
+	if (e.key === "Escape") {
+		document.getElementById("plasmo-toast").remove();
+		return;
+	}
 	if ((e.ctrlKey || e.metaKey) && e.key === "c") {
 		try {
 			const text = await navigator.clipboard.readText();

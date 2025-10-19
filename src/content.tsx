@@ -35,7 +35,7 @@ function showToast(message: string) {
 
 	const root = createRoot(toastRoot);
 	root.render(
-		<div className="fixed top-5 right-5 bg-white/80 text-black px-3 py-2 rounded-lg z-[999999] text-sm pointer-events-auto shadow-xl flex items-center gap-2 max-w-[400px] whitespace-pre-line">
+		<div className="animate-slide-in-top fixed top-5 right-5 bg-white/80 text-black px-3 py-2 rounded-lg z-[999999] text-sm pointer-events-auto shadow-xl flex items-center gap-2 max-w-[400px] whitespace-pre-line">
 			{message}
 		</div>,
 	);

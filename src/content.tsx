@@ -14,11 +14,14 @@ window.addEventListener("keydown", async (e) => {
 	if ((e.ctrlKey || e.metaKey) && e.key === "c") {
 		try {
 			const text = await navigator.clipboard.readText();
-			showToast(text ? `✅ You copied: ${text}` : "Empty");
+			showToast(text ? `✅ You copied\n ${text}` : "Empty");
 		} catch {
 			showToast("❌ Failed to read clipboard");
 		}
 	}
+});
+window.addEventListener("click", () => {
+	document.getElementById("plasmo-toast")?.remove();
 });
 
 function showToast(message: string) {
@@ -32,19 +35,8 @@ function showToast(message: string) {
 
 	const root = createRoot(toastRoot);
 	root.render(
-		<div className="fixed top-5 right-5 bg-white/80 text-black px-3 py-2 rounded-lg z-[999999] text-sm pointer-events-auto shadow-xl flex items-center gap-2 min-w-[180px] max-w-[400px]">
-			<span className="flex-1">{message}</span>
-			<button
-				type="button"
-				className="rounded-full cursor-pointer bg-gray-200 hover:bg-gray-300 w-6 h-6 flex items-center justify-center"
-				aria-label="閉じる"
-				onClick={() => {
-					root.unmount();
-					toastRoot.remove();
-				}}
-			>
-				×
-			</button>
+		<div className="fixed top-5 right-5 bg-white/80 text-black px-3 py-2 rounded-lg z-[999999] text-sm pointer-events-auto shadow-xl flex items-center gap-2 max-w-[400px] whitespace-pre-line">
+			{message}
 		</div>,
 	);
 

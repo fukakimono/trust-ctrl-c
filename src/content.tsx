@@ -8,7 +8,7 @@ export const config: PlasmoCSConfig = {
 
 window.addEventListener("keydown", async (e) => {
 	if (e.key === "Escape") {
-		document.getElementById("plasmo-toast").remove();
+		closeToast();
 		return;
 	}
 	if ((e.ctrlKey || e.metaKey) && e.key === "c") {
@@ -21,27 +21,48 @@ window.addEventListener("keydown", async (e) => {
 	}
 });
 window.addEventListener("click", () => {
-	document.getElementById("plasmo-toast")?.remove();
+	closeToast();
 });
 
 function showToast(message: string) {
-	// 既存トーストがあれば削除
-	const prev = document.getElementById("plasmo-toast");
-	if (prev) prev.remove();
+	// 既存トーストを削除
+	closeToast();
 
 	const toastRoot = document.createElement("div");
 	toastRoot.id = "plasmo-toast";
 	document.body.appendChild(toastRoot);
 
+	const timeoutId = setTimeout(() => {
+		closeToast();
+	}, 3000);
+
 	const root = createRoot(toastRoot);
 	root.render(
-		<div className="animate-slide-in-top fixed top-5 right-5 bg-white/80 text-black px-3 py-2 rounded-lg z-[999999] text-sm pointer-events-auto shadow-xl flex items-center gap-2 max-w-[400px] whitespace-pre-line">
+		<div
+			id={timeoutId.toString()}
+			className="animate-slide-in-top fixed top-5 right-5 bg-white/80 text-black px-3 py-2 rounded-lg z-[999999] text-sm pointer-events-auto shadow-xl flex items-center gap-2 max-w-[400px] whitespace-pre-line"
+		>
 			{message}
 		</div>,
 	);
 
-	setTimeout(() => {
-		root.unmount();
-		toastRoot.remove();
-	}, 3000);
+	toastRoot.dataset.timeoutId = timeoutId.toString();
+}
+
+function closeToast() {
+	const toastRoots = document.querySelectorAll("#plasmo-toast");
+	toastRoots.forEach((toastRoot) => {
+		const toastEl = toastRoot.firstElementChild;
+		if (!(toastEl && toastRoot instanceof HTMLElement)) return;
+
+		const timeoutId = toastRoot.dataset.timeoutId;
+		if (timeoutId) clearTimeout(Number(timeoutId));
+
+		toastEl.classList.remove("animate-slide-in-top");
+		toastEl.classList.add("animate-slide-out-top");
+
+		setTimeout(() => {
+			toastRoot.remove();
+		}, 300);
+	});
 }

@@ -1,35 +1,40 @@
 {
-  "name": "trust-ctrl-c",
-  "displayName": "Trust ctrl c",
-  "version": "0.0.1",
-  "description": "You can trust Ctrl+C",
-  "author": "fukakimono_",
-  "scripts": {
-    "dev": "plasmo dev",
-    "build": "plasmo build",
-    "package": "plasmo package"
-  },
-  "dependencies": {
-    "plasmo": "0.90.3",
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.2.6",
-    "@ianvs/prettier-plugin-sort-imports": "4.1.1",
-    "@types/chrome": "0.0.258",
-    "@types/node": "20.11.5",
-    "@types/react": "18.2.48",
-    "@types/react-dom": "18.2.18",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.6",
-    "prettier": "3.2.4",
-    "tailwindcss": "^3.4.18",
-    "typescript": "5.3.3"
-  },
-  "manifest": {
-    "host_permissions": [
-      "https://*/*"
-    ]
-  }
+	"name": "trust-ctrl-c",
+	"displayName": "Trust ctrl c",
+	"version": "0.0.1",
+	"description": "You can trust Ctrl+C",
+	"author": "fukakimono_",
+	"scripts": {
+		"dev": "plasmo dev",
+		"build": "plasmo build",
+		"package": "plasmo package"
+	},
+	"dependencies": {
+		"plasmo": "0.90.3",
+		"react": "18.2.0",
+		"react-dom": "18.2.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.2.6",
+		"@ianvs/prettier-plugin-sort-imports": "4.1.1",
+		"@types/chrome": "0.0.258",
+		"@types/node": "20.11.5",
+		"@types/react": "18.2.48",
+		"@types/react-dom": "18.2.18",
+		"autoprefixer": "^10.4.21",
+		"postcss": "^8.5.6",
+		"prettier": "3.2.4",
+		"tailwindcss": "^3.4.18",
+		"typescript": "5.3.3"
+	},
+	"plasmo": {
+		"manifest": {
+			"permissions": [
+				"clipboardRead"
+			],
+			"host_permissions": [
+				"<all_urls>"
+			]
+		}
+	}
 }
